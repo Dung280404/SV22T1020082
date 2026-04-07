@@ -1,34 +1,40 @@
-namespace SV22T1020082.Models.Partner
+﻿namespace SV22T1020082.Models.Partner
 {
     /// <summary>
-    /// Nh� cung c?p
+    /// Nhà cung cấp
     /// </summary>
     public class Supplier
     {
         /// <summary>
-        /// M� nh� cung c?p
+        /// Mã nhà cung cấp
         /// </summary>
         public int SupplierID { get; set; }
+
         /// <summary>
-        /// T�n nh� cung c?p
+        /// Tên nhà cung cấp
         /// </summary>
         public string SupplierName { get; set; } = string.Empty;
+
         /// <summary>
-        /// T�n giao d?ch
+        /// Tên giao dịch
         /// </summary>
         public string ContactName { get; set; } = string.Empty;
+
         /// <summary>
-        /// T?nh th�nh
+        /// Tỉnh thành
         /// </summary>
         public string? Province { get; set; }
+
         /// <summary>
-        /// �?a ch?
+        /// Địa chỉ
         /// </summary>
         public string? Address { get; set; }
+
         /// <summary>
-        /// �i?n tho?i
+        /// Điện thoại
         /// </summary>
         public string? Phone { get; set; }
+
         /// <summary>
         /// Email
         /// </summary>

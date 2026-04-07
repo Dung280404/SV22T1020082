@@ -1,30 +1,33 @@
-namespace SV22T1020082.Models.Common
+﻿namespace SV22T1020082.Models.Common
 {
     /// <summary>
-    /// L?p d�ng d? bi?u di?n k?t qu? truy v?n/t�m ki?m d? li?u du?i d?ng ph�n trang
+    /// Lớp dùng để biểu diễn kết quả truy vấn/tìm kiếm dữ liệu dưới dạng phân trang
     /// </summary>
-    /// <typeparam name="T">Ki?u c?a d? li?u truy v?n du?c</typeparam>
+    /// <typeparam name="T">Kiểu của dữ liệu truy vấn được</typeparam>
     public class PagedResult<T> where T : class
     {
         /// <summary>
-        /// Trang dang du?c hi?n th?
+        /// Trang đang được hiển thị
         /// </summary>
         public int Page { get; set; }
+
         /// <summary>
-        /// S? d�ng du?c hi?n th? tr�n m?i trang (0 c� nghia l� hi?n th? t?t c? c�c d�ng tr�n m?t trang/kh�ng ph�n trang)
+        /// Số dòng được hiển thị trên mỗi trang (0 có nghĩa là hiển thị tất cả các dòng trên một trang/không phân trang)
         /// </summary>
-        public int PageSize { get; set; }        
+        public int PageSize { get; set; }
+
         /// <summary>
-        /// T?ng s? d�ng d? li?u du?c t�m th?y
+        /// Tổng số dòng dữ liệu được tìm thấy
         /// </summary>
         public int RowCount { get; set; }
+
         /// <summary>
-        /// Danh s�ch c�c d�ng d? li?u du?c hi?n th? tr�n trang hi?n t?i
+        /// Danh sách các dòng dữ liệu được hiển thị trên trang hiện tại
         /// </summary>
         public List<T> DataItems { get; set; } = new List<T>();
 
         /// <summary>
-        /// T?ng s? trang
+        /// Tổng số trang
         /// </summary>
         public int PageCount
         {
@@ -35,18 +38,21 @@ namespace SV22T1020082.Models.Common
                 return (int)Math.Ceiling((decimal)RowCount / PageSize);
             }
         }
+
         /// <summary>
-        /// C� trang tru?c kh�ng?
+        /// Có trang trước không?
         /// </summary>
         public bool HasPreviousPage => Page > 1;
+
         /// <summary>
-        /// C� trang sau kh�ng?
+        /// Có trang sau không?
         /// </summary>
-        public bool HasNextPage => Page < PageCount;             
+        public bool HasNextPage => Page < PageCount;
+
         /// <summary>
-        /// L?y danh s�ch c�c trang du?c hi?n th? tr�n thanh ph�n trang
+        /// Lấy danh sách các trang được hiển thị trên thanh phân trang
         /// </summary>
-        /// <param name="n">S? lu?ng trang l�n c?n trang hi?n t?i c?n du?c hi?n th?</param>
+        /// <param name="n">Số lượng trang lân cận trang hiện tại cần được hiển thị</param>
         /// <returns></returns>
         public List<PageItem> GetDisplayPages(int n = 5)
         {
@@ -55,59 +61,59 @@ namespace SV22T1020082.Models.Common
             if (PageCount == 0)
                 return result;
 
-            n = n > 0 ? n : 5; //Gi� tr? n kh�ng h?p l?, d?t l?i v? m?c d?nh            
+            n = n > 0 ? n : 5; // Giá trị n không hợp lệ, đặt lại về mặc định            
 
             int currentPage = Page;
-            if (currentPage < 1) 
+            if (currentPage < 1)
                 currentPage = 1;
             else if (currentPage > PageCount)
                 currentPage = PageCount;
 
-            int displayedPages = 2 * n + 1;     //S? lu?ng trang t?i da hi?n th? tr�n thanh ph�n trang (bao g?m c? trang hi?n t?i)
-            int startPage = currentPage - n;    //Trang b?t d?u hi?n th?
-            int endPage = currentPage + n;      //Trang k?t th�c hi?n th?
+            int displayedPages = 2 * n + 1;     // Số lượng trang tối đa hiển thị trên thanh phân trang (bao gồm cả trang hiện tại)
+            int startPage = currentPage - n;    // Trang bắt đầu hiển thị
+            int endPage = currentPage + n;      // Trang kết thúc hiển thị
 
-            //N?u thi?u b�n tr�i
+            // Nếu thiếu bên trái
             if (startPage < 1)
             {
                 endPage += (1 - startPage);
                 startPage = 1;
             }
 
-            //N?u thi?u b�n ph?i
+            // Nếu thiếu bên phải
             if (endPage > PageCount)
             {
                 startPage -= (endPage - PageCount);
                 endPage = PageCount;
             }
 
-            //G�n l?i b?ng 1 n?u startPage b? �m sau khi tr?
+            // Gán lại bằng 1 nếu startPage bị âm sau khi trừ
             if (startPage < 1)
                 startPage = 1;
 
-            //�?m b?o kh�ng vu?t qu� displayedPages
+            // Đảm bảo không vượt quá displayedPages
             if (endPage - startPage + 1 > displayedPages)
                 endPage = startPage + displayedPages - 1;
 
-            //Trang d?u
+            // Trang đầu
             if (startPage > 1)
             {
                 result.Add(new PageItem(1, currentPage == 1));
-                //Th�m d?u "..." d? ph�n c�ch n?u c� nhi?u trang ? gi?a
+                // Thêm dấu "..." để phân cách nếu có nhiều trang ở giữa
                 if (startPage > 2)
                     result.Add(new PageItem(0));
             }
 
-            //Trang hi?n t?i v� c�c trang l�n c?n
+            // Trang hiện tại và các trang lân cận
             for (int i = startPage; i <= endPage; i++)
             {
                 result.Add(new PageItem(i, i == currentPage));
             }
 
-            //Trang cu?i
+            // Trang cuối
             if (endPage < PageCount)
             {
-                //Th�m d?u "..." d? ph�n c�ch n?u c� nhi?u trang ? gi?a
+                // Thêm dấu "..." để phân cách nếu có nhiều trang ở giữa
                 if (endPage < PageCount - 1)
                     result.Add(new PageItem(0));
                 result.Add(new PageItem(PageCount, currentPage == PageCount));

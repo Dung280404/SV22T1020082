@@ -1,12 +1,12 @@
-namespace SV22T1020082.Models.Sales
+﻿namespace SV22T1020082.Models.Sales
 {
     /// <summary>
-    /// M? r?ng c�c phuong th?c cho enum OrderStatusEnum
+    /// Mở rộng các phương thức cho enum OrderStatusEnum
     /// </summary>
     public static class OrderStatusExtensions
     {
         /// <summary>
-        /// L?y chu?i m� t? cho t?ng tr?ng th�i c?a don h�ng
+        /// Lấy chuỗi mô tả cho từng trạng thái của đơn hàng
         /// </summary>
         /// <param name="status"></param>
         /// <returns></returns>
@@ -14,13 +14,13 @@ namespace SV22T1020082.Models.Sales
         {
             return status switch
             {
-                OrderStatusEnum.Rejected => "�on h�ng b? t? ch?i",
-                OrderStatusEnum.Cancelled => "�on h�ng d� b? h?y",
-                OrderStatusEnum.New => "�on h�ng v?a t?o",
-                OrderStatusEnum.Accepted => "�on h�ng d� du?c duy?t",
-                OrderStatusEnum.Shipping => "�on h�ng dang du?c v?n chuy?n",
-                OrderStatusEnum.Completed => "�on h�ng d� ho�n t?t",
-                _ => "Kh�ng x�c d?nh"
+                OrderStatusEnum.Rejected => "Đơn hàng bị từ chối",
+                OrderStatusEnum.Cancelled => "Đơn hàng đã bị hủy",
+                OrderStatusEnum.New => "Đơn hàng vừa tạo",
+                OrderStatusEnum.Accepted => "Đơn hàng đã được duyệt",
+                OrderStatusEnum.Shipping => "Đơn hàng đang được vận chuyển",
+                OrderStatusEnum.Completed => "Đơn hàng đã hoàn tất",
+                _ => "Không xác định"
             };
         }
     }

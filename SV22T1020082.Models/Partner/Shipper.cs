@@ -1,20 +1,22 @@
-namespace SV22T1020082.Models.Partner
+﻿namespace SV22T1020082.Models.Partner
 {
     /// <summary>
-    /// Ngu?i giao h�ng
+    /// Người giao hàng
     /// </summary>
     public class Shipper
     {
         /// <summary>
-        /// M� ngu?i giao h�ng
+        /// Mã người giao hàng
         /// </summary>
         public int ShipperID { get; set; }
+
         /// <summary>
-        /// T�n ngu?i giao h�ng
+        /// Tên người giao hàng
         /// </summary>
         public string ShipperName { get; set; } = string.Empty;
+
         /// <summary>
-        /// �i?n tho?i
+        /// Điện thoại
         /// </summary>
         public string? Phone { get; set; }
     }

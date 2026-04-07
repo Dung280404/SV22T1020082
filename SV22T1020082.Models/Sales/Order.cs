@@ -1,52 +1,62 @@
-namespace SV22T1020082.Models.Sales
+﻿namespace SV22T1020082.Models.Sales
 {
     /// <summary>
-    /// �on h�ng
+    /// Đơn hàng
     /// </summary>
     public class Order
     {
         /// <summary>
-        /// M� don h�ng
+        /// Mã đơn hàng
         /// </summary>
         public int OrderID { get; set; }
+
         /// <summary>
-        /// M� kh�ch h�ng
+        /// Mã khách hàng
         /// </summary>
         public int? CustomerID { get; set; }
+
         /// <summary>
-        /// Th?i di?m d?t h�ng (th?i di?m t?o don h�ng)
+        /// Thời điểm đặt hàng (thời điểm tạo đơn hàng)
         /// </summary>
         public DateTime OrderTime { get; set; }
+
         /// <summary>
-        /// T?nh/th�nh giao h�ng
+        /// Tỉnh/thành giao hàng
         /// </summary>
         public string? DeliveryProvince { get; set; }
+
         /// <summary>
-        /// �?a ch? giao h�ng
+        /// Địa chỉ giao hàng
         /// </summary>
         public string? DeliveryAddress { get; set; }
+
         /// <summary>
-        /// M� nh�n vi�n x? l� don h�ng (ngu?i nh?n/duy?t don h�ng)
+        /// Mã nhân viên xử lý đơn hàng (người nhận/duyệt đơn hàng)
         /// </summary>
         public int? EmployeeID { get; set; }
+
         /// <summary>
-        /// Th?i di?m duy?t don h�ng (th?i di?m nh�n vi�n nh?n/duy?t don h�ng)
+        /// Thời điểm duyệt đơn hàng (thời điểm nhân viên nhận/duyệt đơn hàng)
         /// </summary>
         public DateTime? AcceptTime { get; set; }
+
         /// <summary>
-        /// M� ngu?i giao h�ng
+        /// Mã người giao hàng
         /// </summary>
         public int? ShipperID { get; set; }
+
         /// <summary>
-        /// Th?i di?m ngu?i giao h�ng nh?n don h�ng d? giao
+        /// Thời điểm người giao hàng nhận đơn hàng để giao
         /// </summary>
         public DateTime? ShippedTime { get; set; }
+
         /// <summary>
-        /// Th?i di?m k?t th�c don h�ng
+        /// Thời điểm kết thúc đơn hàng
         /// </summary>
         public DateTime? FinishedTime { get; set; }
+
         /// <summary>
-        /// Tr?ng th�i hi?n t?i c?a don h�ng
+        /// Trạng thái hiện tại của đơn hàng
         /// </summary>
         public OrderStatusEnum Status { get; set; }
     }

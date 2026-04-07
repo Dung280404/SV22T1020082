@@ -1,42 +1,47 @@
-namespace SV22T1020082.Models.Sales
+﻿namespace SV22T1020082.Models.Sales
 {
     /// <summary>
-    /// Th�ng tin d?y d? c?a m?t don h�ng (DTO)
+    /// Thông tin đầy đủ của một đơn hàng (DTO)
     /// </summary>
     public class OrderViewInfo : Order
     {
         /// <summary>
-        /// T�n nh�n vi�n ph? tr�ch don h�ng
+        /// Tên nhân viên phụ trách đơn hàng
         /// </summary>
         public string EmployeeName { get; set; } = "";
 
         /// <summary>
-        /// T�n kh�ch h�ng
+        /// Tên khách hàng
         /// </summary>
         public string CustomerName { get; set; } = "";
+
         /// <summary>
-        /// T�n giao d?ch c?a kh�ch h�ng
+        /// Tên giao dịch của khách hàng
         /// </summary>
         public string CustomerContactName { get; set; } = "";
+
         /// <summary>
-        /// Email c?a kh�ch h�ng
+        /// Email của khách hàng
         /// </summary>
         public string CustomerEmail { get; set; } = "";
+
         /// <summary>
-        /// �i?n tho?i kh�ch h�ng
+        /// Điện thoại khách hàng
         /// </summary>
         public string CustomerPhone { get; set; } = "";
+
         /// <summary>
-        /// �?a ch? c?a kh�ch h�ng
+        /// Địa chỉ của khách hàng
         /// </summary>
         public string CustomerAddress { get; set; } = "";
 
         /// <summary>
-        /// T�n ngu?i giao h�ng
+        /// Tên người giao hàng
         /// </summary>
         public string ShipperName { get; set; } = "";
+
         /// <summary>
-        /// �i?n tho?i ngu?i giao h�ng
+        /// Điện thoại người giao hàng
         /// </summary>
         public string ShipperPhone { get; set; } = "";
     }

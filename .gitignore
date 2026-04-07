@@ -1,15 +1,25 @@
-## [Visual Studio]
-# User-specific files
+## =============================================
+## C# / ASP.NET Core 项目 .gitignore 完整版
+## =============================================
+
+## -------------------------
+## Visual Studio 用户文件
+## -------------------------
+# 用户特有的文件（用户名、设置）
 *.rsuser
 *.suo
 *.user
 *.userosscache
 *.sln.docstates
-
-# User-specific files (DotSettings)
+# ReSharper
 *.ReSharper.user
+# Local Configuration (DotSettings)
+*.DotSettings.user
 
-# Build results
+## -------------------------
+## Visual Studio 编译输出
+## -------------------------
+# Debug / Release 构建目录
 [Dd]ebug/
 [Dd]ebugPublic/
 [Rr]elease/
@@ -24,58 +34,106 @@ bld/
 [Ll]og/
 [Ll]ogs/
 
-# Visual Studio 2015/2017 cache/options directory
+## -------------------------
+## Visual Studio 文件夹
+## -------------------------
+# .vs/ 目录包含用户设置、IntelliCode 数据、启动配置等
 .vs/
-# Uncomment if you use the Visual Studio 2017+ (.vs) folder
-# .vs/
 
-# MSTest test Results
+## -------------------------
+## 测试结果
+## -------------------------
 [Tt]est[Rr]esult*/
 [Bb]uild[Ll]og.*
-
-# NUnit
-*.VisualState.xml
-TestResult.xml
 nunit-*.xml
+TestResult.xml
+*.trx
 
-# Build results of 64-bit compilation
-bin/
-obj/
+## -------------------------
+## MSBuild 自定义文件
+## -------------------------
+# MSBuild 生成的临时文件和自定义配置
+*.cache
+*.dbmdl
+*.dbproj.schemaview
+*.jfm
+*.pfx
+*.publishsettings
+project.lock.json
+project.fragment.lock.json
+artifacts/
 
-# Config file chứa credentials — đừng bao giờ commit
+## -------------------------
+## ASP.NET Core 配置（敏感信息）
+## -------------------------
+# 配置文件（可能包含数据库连接字符串、API密钥等敏感信息）
 appsettings.json
-SV22T1020073.Shop/appsettings.json
-SV22T1020073.Admin/appsettings.json
+appsettings.*.json
+!appsettings.json.default
+!appsettings.*.example.json
 
-# CoreCLR traces
-*.4.trace
+## -------------------------
+## 发布配置
+## -------------------------
+# 发布配置文件
+publishprofiles/
 
-# JetBrains Rider
+## -------------------------
+## Entity Framework
+## -------------------------
+# EF 数据库迁移
+*.dbmdl
+*.jfm
+
+## -------------------------
+## JetBrains Rider
+## -------------------------
 .idea/
 *.sln.iml
 
-# Visual Studio Code
+## -------------------------
+## Visual Studio Code
+## -------------------------
 .vscode/
 
-# Node.js
+## -------------------------
+## Node.js / npm
+## -------------------------
 node_modules/
 npm-debug.log*
 yarn-debug.log*
 yarn-error.log*
+package-lock.json
 
-# User local settings
-appsettings.Local.json
-*.pfx
-*.publishsettings
-
-# Cursor AI
-# .cursor/
-
-# Others
+## -------------------------
+## 系统文件
+## -------------------------
 .DS_Store
 Thumbs.db
+ehthumbs.db
+Desktop.ini
+$RECYCLE.BIN/
 
-# File tạm / log build cục bộ (không commit)
+## -------------------------
+## 临时文件
+## -------------------------
+*.tmp
+*.bak
+*.swp
+*~.nib
 build_errors*.txt
 build.txt
 read_errors.py
+
+## -------------------------
+## 日志文件
+## -------------------------
+*.log
+logs/
+
+## -------------------------
+## 备份文件
+## -------------------------
+*.bak
+*.old
+*.orig

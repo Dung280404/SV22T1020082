@@ -110,8 +110,37 @@ namespace SV22T1020082.DataLayers.SQLServer
             using (var connection = new SqlConnection(_connectionString))
             {
                 await connection.OpenAsync();
-                string sql = "DELETE FROM Products WHERE ProductID = @ProductID";
-                return await connection.ExecuteAsync(sql, new { ProductID = productID }) > 0;
+                using var transaction = connection.BeginTransaction();
+                try
+                {
+                    // Xóa các bản ghi OrderDetails liên quan
+                    await connection.ExecuteAsync(
+                        "DELETE FROM OrderDetails WHERE ProductID = @ProductID",
+                        new { ProductID = productID }, transaction);
+
+                    // Xóa các bản ghi ProductAttributes liên quan
+                    await connection.ExecuteAsync(
+                        "DELETE FROM ProductAttributes WHERE ProductID = @ProductID",
+                        new { ProductID = productID }, transaction);
+
+                    // Xóa các bản ghi ProductPhotos liên quan
+                    await connection.ExecuteAsync(
+                        "DELETE FROM ProductPhotos WHERE ProductID = @ProductID",
+                        new { ProductID = productID }, transaction);
+
+                    // Xóa sản phẩm
+                    await connection.ExecuteAsync(
+                        "DELETE FROM Products WHERE ProductID = @ProductID",
+                        new { ProductID = productID }, transaction);
+
+                    transaction.Commit();
+                    return true;
+                }
+                catch
+                {
+                    transaction.Rollback();
+                    return false;
+                }
             }
         }
 

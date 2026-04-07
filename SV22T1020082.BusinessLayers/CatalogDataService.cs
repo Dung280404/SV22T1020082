@@ -99,8 +99,8 @@ namespace SV22T1020082.BusinessLayers
 
         public static async Task<bool> DeleteProductAsync(int productID)
         {
-            if (await productDB.IsUsedAsync(productID))
-                return false;
+            // Xóa luôn không cần kiểm tra IsUsedAsync 
+            // vì DeleteAsync trong ProductRepository đã tự xóa các dữ liệu liên quan
             return await productDB.DeleteAsync(productID);
         }
 

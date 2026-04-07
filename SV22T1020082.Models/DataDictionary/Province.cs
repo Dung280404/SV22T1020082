@@ -1,12 +1,12 @@
-namespace SV22T1020082.Models.DataDictionary
+﻿namespace SV22T1020082.Models.DataDictionary
 {
     /// <summary>
-    /// T?nh th�nh
+    /// Tỉnh thành
     /// </summary>
     public class Province
     {
         /// <summary>
-        /// T�n t?nh th�nh
+        /// Tên tỉnh thành
         /// </summary>
         public string ProvinceName { get; set; } = "";
     }

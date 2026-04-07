@@ -1,31 +1,32 @@
-namespace SV22T1020082.Models.Common
+﻿namespace SV22T1020082.Models.Common
 {
     /// <summary>
-    /// L?p d�ng d? bi?u di?n th�ng tin d?u v�o c?a m?t truy v?n/t�m ki?m 
-    /// d? li?u don gi?n du?i d?ng ph�n trang
+    /// Lớp dùng để biểu diễn thông tin đầu vào của một truy vấn/tìm kiếm 
+    /// dữ liệu đơn giản dưới dạng phân trang
     /// </summary>
     public class PaginationSearchInput
     {
-        private const int MaxPageSize = 100; //Gi?i h?n t?i da 100 d�ng m?i trang
+        private const int MaxPageSize = 100; // Giới hạn tối đa 100 dòng mỗi trang
         private int _page = 1;
         private int _pageSize = 20;
         private string _searchValue = "";
-        
+
         /// <summary>
-        /// Trang c?n du?c hi?n th? (b?t d?u t? 1)
+        /// Trang cần được hiển thị (bắt đầu từ 1)
         /// </summary>
-        public int Page 
-        { 
+        public int Page
+        {
             get => _page;
             set => _page = value < 1 ? 1 : value;
         }
+
         /// <summary>
-        /// S? d�ng du?c hi?n th? tr�n m?i trang
-        /// (0 c� nghia l� hi?n th? t?t c? c�c d�ng tr�n m?t trang, t?c l� kh�ng ph�n trang)
+        /// Số dòng được hiển thị trên mỗi trang
+        /// (0 có nghĩa là hiển thị tất cả các dòng trên một trang, tức là không phân trang)
         /// </summary>
-        public int PageSize 
-        { 
-            get => _pageSize; 
+        public int PageSize
+        {
+            get => _pageSize;
             set
             {
                 if (value < 0)
@@ -36,18 +37,20 @@ namespace SV22T1020082.Models.Common
                     _pageSize = value;
             }
         }
+
         /// <summary>
-        /// Gi� tr? t�m ki?m (n?u c�) du?c s? d?ng d? l?c d? li?u 
-        /// (N?u kh�ng c� gi� tr? t�m ki?m, th� d? r?ng)
+        /// Giá trị tìm kiếm (nếu có) được sử dụng để lọc dữ liệu 
+        /// (Nếu không có giá trị tìm kiếm, thì để rỗng)
         /// </summary>
         public string SearchValue
-        { 
-            get => _searchValue; 
-            set => _searchValue = value?.Trim() ?? ""; 
-        }        
+        {
+            get => _searchValue;
+            set => _searchValue = value?.Trim() ?? "";
+        }
+
         /// <summary>
-        /// S? d�ng c?n b? qua (t�nh t? d�ng d?u ti�n c?a t?p d? li?u) 
-        /// d? l?y d? li?u cho trang hi?n t?i
+        /// Số dòng cần bỏ qua (tính từ dòng đầu tiên của tập dữ liệu) 
+        /// để lấy dữ liệu cho trang hiện tại
         /// </summary>
         public int Offset => PageSize > 0 ? (Page - 1) * PageSize : 0;
     }

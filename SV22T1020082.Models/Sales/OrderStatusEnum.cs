@@ -1,32 +1,32 @@
-namespace SV22T1020082.Models.Sales
+﻿namespace SV22T1020082.Models.Sales
 {
     /// <summary>
-    /// �?nh nghia c�c tr?ng th�i c?a don h�ng
+    /// Định nghĩa các trạng thái của đơn hàng
     /// </summary>
     public enum OrderStatusEnum
     {
         /// <summary>
-        /// �on h�ng b? t? ch?i
+        /// Đơn hàng bị từ chối
         /// </summary>
         Rejected = -2,
         /// <summary>
-        /// �on h�ng b? h?y
+        /// Đơn hàng bị hủy
         /// </summary>
         Cancelled = -1,
         /// <summary>
-        /// �on h�ng v?a du?c t?o, chua du?c x? l�
+        /// Đơn hàng vừa được tạo, chưa được xử lý
         /// </summary>
         New = 1,
         /// <summary>
-        /// �on h�ng d� du?c duy?t ch?p nh?n
+        /// Đơn hàng đã được duyệt chấp nhận
         /// </summary>
         Accepted = 2,
         /// <summary>
-        /// �on h�ng dang du?c giao cho ngu?i giao h�ng d? v?n chuy?n d?n kh�ch h�ng
+        /// Đơn hàng đang được giao cho người giao hàng để vận chuyển đến khách hàng
         /// </summary>
         Shipping = 3,
         /// <summary>
-        /// �on h�ng d� ho�n t?t (th�nh c�ng)
+        /// Đơn hàng đã hoàn tất (thành công)
         /// </summary>
         Completed = 4
     }
