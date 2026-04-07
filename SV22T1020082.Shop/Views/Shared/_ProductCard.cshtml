@@ -29,11 +29,11 @@
         </h6>
 
         <div class="mt-auto">
-            <div class="fw-bold text-primary-indigo mb-2" style="font-size:0.95rem;">
+            <div class="fw-bold text-primary mb-2" style="font-size:0.95rem;">
                 @Model.Price.ToString("N0") ₫
             </div>
             <a asp-controller="Product" asp-action="Details" asp-route-id="@Model.ProductID"
-               class="btn btn-outline-indigo btn-sm w-100" style="font-size:0.82rem;">
+               class="btn btn-outline-primary btn-sm w-100" style="font-size:0.82rem;">
                 <i class="bi bi-eye me-1"></i>Xem chi tiết
             </a>
         </div>

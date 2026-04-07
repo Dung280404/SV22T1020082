@@ -3,76 +3,87 @@
     ViewData["Title"] = "Đăng ký";
 }
 
-<div class="row justify-content-center align-items-center mb-5" style="min-height: 60vh;">
-    <div class="col-lg-8 col-md-10">
-        <div class="card shopee-card border-0 overflow-hidden mt-4">
-            <div class="row g-0">
-                <!-- Left Banner -->
-                <div class="col-md-5 d-none d-md-flex flex-column align-items-center justify-content-center text-white p-4 text-center"
-                     style="background: linear-gradient(135deg, #4F46E5 0%, #7C3AED 100%); min-height: 400px;">
-                    <i class="bi bi-stars" style="font-size: 3.5rem; opacity: 0.9;"></i>
-                    <h3 class="fw-bold mt-4">Tạo tài khoản</h3>
-                    <p class="mt-2" style="opacity: 0.75; font-size: 0.9rem;">Khám phá hàng ngàn ưu đãi dành riêng cho thành viên mới!</p>
-                </div>
-                <!-- Right Form -->
-                <div class="col-md-7 p-4 p-md-5 bg-white">
-                    <h4 class="fw-bold mb-4">Đăng ký</h4>
-
-                    <form asp-action="Register" method="post">
-                        <div asp-validation-summary="ModelOnly" class="alert alert-danger p-2 fs-6"></div>
-
-                        <div class="form-floating mb-3">
-                            <input asp-for="CustomerName" class="form-control" placeholder="Tên hiển thị" />
-                            <label asp-for="CustomerName">Tên Giao Dịch *</label>
-                            <span asp-validation-for="CustomerName" class="text-danger small mt-1 d-block"></span>
+<div class="container auth-page py-4 py-md-5 mb-4">
+    <div class="row justify-content-center">
+        <div class="col-12">
+            <div class="card auth-card border-0">
+                <div class="row g-0 align-items-stretch">
+                    <div class="col-lg-4 d-none d-lg-flex auth-banner text-white flex-column justify-content-center p-4 p-xl-5 text-center">
+                        <div class="auth-banner-inner">
+                            <i class="bi bi-stars auth-banner-icon d-block mb-3"></i>
+                            <h2 class="fw-bold h4 mb-3">Tạo tài khoản</h2>
+                            <p class="mb-0 opacity-75 small" style="max-width: 260px; margin: 0 auto;">
+                                Tham gia <strong class="text-white">NhàMình Shop</strong> — ưu đãi và theo dõi đơn hàng dễ dàng.
+                            </p>
                         </div>
-
-                        <div class="form-floating mb-3">
-                            <input asp-for="Email" class="form-control" type="email" placeholder="Email của bạn" />
-                            <label asp-for="Email">Email đăng nhập *</label>
-                            <span asp-validation-for="Email" class="text-danger small mt-1 d-block"></span>
-                        </div>
-
-                        <div class="row">
-                            <div class="col-md-6 mb-3">
-                                <div class="position-relative">
-                                    <input asp-for="Password" id="regPassword" class="form-control"
-                                           placeholder="Mật khẩu *" style="padding-right:48px;" />
-                                    <button type="button" class="btn border-0 position-absolute end-0 top-50 translate-middle-y me-1 p-1"
-                                            onclick="togglePassword('regPassword', this)"
-                                            style="background:transparent; color:var(--text-secondary);">
-                                        <i class="bi bi-eye"></i>
-                                    </button>
-                                    <span asp-validation-for="Password" class="text-danger small mt-1 d-block"></span>
-                                </div>
+                    </div>
+                    <div class="col-lg-8 auth-form-panel">
+                        <div class="p-4 p-md-5">
+                            <div class="d-lg-none text-center mb-4 pb-3 border-bottom">
+                                <i class="bi bi-person-plus text-primary" style="font-size: 2.5rem;"></i>
+                                <h1 class="h4 fw-bold mt-2 mb-0">Đăng ký</h1>
+                                <p class="text-muted small mb-0 mt-1">NhàMình Shop</p>
                             </div>
-                            <div class="col-md-6 mb-3">
-                                <div class="position-relative">
-                                    <input asp-for="ConfirmPassword" id="regConfirmPassword" class="form-control"
-                                           placeholder="Xác nhận mật khẩu *" style="padding-right:48px;" />
-                                    <button type="button" class="btn border-0 position-absolute end-0 top-50 translate-middle-y me-1 p-1"
-                                            onclick="togglePassword('regConfirmPassword', this)"
-                                            style="background:transparent; color:var(--text-secondary);">
-                                        <i class="bi bi-eye"></i>
-                                    </button>
-                                    <span asp-validation-for="ConfirmPassword" class="text-danger small mt-1 d-block"></span>
+                            <h1 class="h4 fw-bold mb-1 d-none d-lg-block">Đăng ký tài khoản</h1>
+                            <p class="text-muted small mb-4 d-none d-lg-block">Điền thông tin bên dưới để tạo tài khoản khách hàng.</p>
+
+                            <form asp-action="Register" method="post" novalidate>
+                                <div asp-validation-summary="ModelOnly" class="alert alert-danger mb-4 py-2 small" role="alert"></div>
+
+                                <div class="form-floating mb-3">
+                                    <input asp-for="CustomerName" class="form-control" placeholder=" " />
+                                    <label asp-for="CustomerName"></label>
+                                    <span asp-validation-for="CustomerName" class="text-danger small d-block mt-1"></span>
                                 </div>
-                            </div>
+
+                                <div class="form-floating mb-3">
+                                    <input asp-for="Email" class="form-control" type="email" placeholder=" " autocomplete="email" />
+                                    <label asp-for="Email"></label>
+                                    <span asp-validation-for="Email" class="text-danger small d-block mt-1"></span>
+                                </div>
+
+                                <div class="row g-3">
+                                    <div class="col-md-6">
+                                        <div class="form-floating position-relative">
+                                            <input asp-for="Password" id="regPassword" class="form-control" placeholder=" " autocomplete="new-password" style="padding-right: 3rem;" />
+                                            <label asp-for="Password"></label>
+                                            <button type="button" class="btn btn-link position-absolute end-0 top-50 translate-middle-y py-0 pe-3 text-secondary border-0"
+                                                    onclick="togglePassword('regPassword', this)" aria-label="Hiện mật khẩu">
+                                                <i class="bi bi-eye"></i>
+                                            </button>
+                                        </div>
+                                        <span asp-validation-for="Password" class="text-danger small d-block mt-1"></span>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <div class="form-floating position-relative">
+                                            <input asp-for="ConfirmPassword" id="regConfirmPassword" class="form-control" placeholder=" " autocomplete="new-password" style="padding-right: 3rem;" />
+                                            <label asp-for="ConfirmPassword"></label>
+                                            <button type="button" class="btn btn-link position-absolute end-0 top-50 translate-middle-y py-0 pe-3 text-secondary border-0"
+                                                    onclick="togglePassword('regConfirmPassword', this)" aria-label="Hiện mật khẩu">
+                                                <i class="bi bi-eye"></i>
+                                            </button>
+                                        </div>
+                                        <span asp-validation-for="ConfirmPassword" class="text-danger small d-block mt-1"></span>
+                                    </div>
+                                </div>
+
+                                <p class="text-muted small mt-3 mb-4">
+                                    Bằng việc đăng ký, bạn đồng ý với <strong>NhàMình Shop</strong> về
+                                    <a href="#" class="link-brand">Điều khoản dịch vụ</a> và
+                                    <a href="#" class="link-brand">Chính sách bảo mật</a>.
+                                </p>
+
+                                <button type="submit" class="btn btn-primary btn-lg w-100 py-3 fw-semibold text-uppercase" style="letter-spacing: 0.04em;">
+                                    Đăng ký
+                                </button>
+
+                                <p class="text-center text-muted small mt-4 mb-0">
+                                    Đã có tài khoản?
+                                    <a asp-action="Login" class="link-brand">Đăng nhập</a>
+                                </p>
+                            </form>
                         </div>
-
-                        <p class="text-muted small mt-2 mb-3">
-                            Bằng việc đăng ký, bạn đã đồng ý với Dũng Shop về <a href="#" class="text-primary-shopee text-decoration-none">Điều khoản dịch vụ</a> & <a href="#" class="text-primary-shopee text-decoration-none">Chính sách bảo mật</a>
-                        </p>
-
-                        <button type="submit" class="btn btn-primary-shopee btn-lg w-100 mb-3 fs-6 py-3 fw-bold text-uppercase">
-                            ĐĂNG KÝ
-                        </button>
-
-                        <div class="text-center mt-4">
-                            <span class="text-muted">Bạn đã có tài khoản?</span>
-                            <a asp-action="Login" class="text-primary-shopee text-decoration-none fw-bold ms-1">Đăng nhập</a>
-                        </div>
-                    </form>
+                    </div>
                 </div>
             </div>
         </div>
