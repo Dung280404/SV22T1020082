@@ -1,0 +1,174 @@
+@model SV22T1020082.Shop.Models.ProfileViewModel
+@using SV22T1020082.Models.DataDictionary
+@{
+    ViewData["Title"] = "Hồ Sơ Cá Nhân";
+    var userData  = SV22T1020082.Shop.WebUserExtensions.GetUserData(User);
+    var photoSrc  = string.IsNullOrEmpty(Model.Photo) ? "/images/customers/nophoto.svg" : $"/images/customers/{Model.Photo}";
+    var provinces = ViewBag.Provinces as List<Province> ?? new List<Province>();
+}
+
+@section Styles {
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/choices.js/public/assets/styles/choices.min.css" />
+}
+
+<div class="row pt-4 mb-5 g-4">
+    <!-- Sidebar -->
+    <div class="col-lg-3 col-md-4">
+        <div class="account-sidebar text-center">
+            <!-- Avatar -->
+            <div class="position-relative d-inline-block mb-3">
+                <img id="avatarPreview" src="@photoSrc" alt="Avatar"
+                     class="rounded-circle border shadow-sm"
+                     style="width:90px;height:90px;object-fit:cover;">
+            </div>
+            <div class="fw-semibold" style="color:var(--text-primary);">@Model.CustomerName</div>
+            <div class="text-muted small mb-4">@Model.Email</div>
+
+            <nav class="nav flex-column gap-1">
+                <a class="nav-link active" asp-action="Profile">
+                    <i class="bi bi-person me-2"></i>Tài khoản của tôi
+                </a>
+                <a class="nav-link" asp-controller="Order" asp-action="MyOrders">
+                    <i class="bi bi-bag-check me-2"></i>Đơn mua của tôi
+                </a>
+                <a class="nav-link" asp-action="ChangePassword">
+                    <i class="bi bi-shield-lock me-2"></i>Đổi mật khẩu
+                </a>
+            </nav>
+        </div>
+    </div>
+
+    <!-- Main Form -->
+    <div class="col-lg-9 col-md-8">
+        <div class="app-card p-4 p-md-5">
+            <h5 class="fw-bold mb-1" style="letter-spacing:-0.3px;">Hồ Sơ Của Tôi</h5>
+            <p class="text-muted small mb-4">Quản lý thông tin cá nhân để bảo mật tài khoản</p>
+            <hr class="mb-4">
+
+            <form asp-action="Profile" method="post" enctype="multipart/form-data">
+                <div asp-validation-summary="ModelOnly" class="alert alert-danger p-3 rounded-3 mb-4 small"></div>
+                <input asp-for="CustomerId" type="hidden" />
+                <input asp-for="Email" type="hidden" />
+                <input asp-for="Photo" type="hidden" />
+
+                <div class="row g-4">
+                    <!-- Avatar Upload -->
+                    <div class="col-12">
+                        <label class="form-label fw-semibold small">Ảnh đại diện</label>
+                        <div class="d-flex align-items-center gap-3">
+                            <img id="avatarPreview2" src="@photoSrc" class="rounded-circle border"
+                                 style="width:64px;height:64px;object-fit:cover;" alt="Avatar">
+                            <div>
+                                <label for="avatarInput" class="btn btn-outline-indigo btn-sm" style="cursor:pointer;">
+                                    <i class="bi bi-upload me-1"></i> Chọn ảnh mới
+                                </label>
+                                <input type="file" id="avatarInput" asp-for="AvatarFile"
+                                       accept=".jpg,.jpeg,.png" class="d-none">
+                                <div class="text-muted mt-1" style="font-size:0.78rem;">
+                                    Định dạng .jpg, .png — Tối đa 2MB
+                                </div>
+                                <span asp-validation-for="AvatarFile" class="text-danger small d-block"></span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Tên -->
+                    <div class="col-md-6">
+                        <label asp-for="CustomerName" class="form-label fw-semibold small"></label>
+                        <input asp-for="CustomerName" class="form-control" placeholder="Nhập họ và tên" />
+                        <span asp-validation-for="CustomerName" class="text-danger small"></span>
+                    </div>
+
+                    <!-- Email (readonly) -->
+                    <div class="col-md-6">
+                        <label asp-for="Email" class="form-label fw-semibold small"></label>
+                        <input value="@Model.Email" class="form-control" readonly disabled
+                               style="background:#f8f8fb; cursor:not-allowed;">
+                        <div class="text-muted" style="font-size:0.75rem; margin-top:4px;">Email không thể thay đổi</div>
+                    </div>
+
+                    <!-- Tên giao dịch -->
+                    <div class="col-md-6">
+                        <label asp-for="ContactName" class="form-label fw-semibold small"></label>
+                        <input asp-for="ContactName" class="form-control" placeholder="Tên hiển thị công khai" />
+                        <span asp-validation-for="ContactName" class="text-danger small"></span>
+                    </div>
+
+                    <!-- SĐT -->
+                    <div class="col-md-6">
+                        <label asp-for="Phone" class="form-label fw-semibold small"></label>
+                        <input asp-for="Phone" class="form-control" placeholder="Ví dụ: 0901234567"
+                               type="tel" inputmode="numeric" />
+                        <span asp-validation-for="Phone" class="text-danger small"></span>
+                    </div>
+
+                    <!-- Địa chỉ -->
+                    <div class="col-md-8">
+                        <label asp-for="Address" class="form-label fw-semibold small"></label>
+                        <input asp-for="Address" class="form-control" placeholder="Số nhà, tên đường, phường/xã..." />
+                        <span asp-validation-for="Address" class="text-danger small"></span>
+                    </div>
+
+                    <!-- Tỉnh/Thành -->
+                    <div class="col-md-4">
+                        <label asp-for="Province" class="form-label fw-semibold small"></label>
+                        <select asp-for="Province" class="form-select" id="provinceDropdown">
+                            <option value="">-- Chọn tỉnh/thành --</option>
+                            @foreach (var prov in provinces)
+                            {
+                                if (Model.Province == prov.ProvinceName)
+                                {
+                                    <option value="@prov.ProvinceName" selected>@prov.ProvinceName</option>
+                                }
+                                else
+                                {
+                                    <option value="@prov.ProvinceName">@prov.ProvinceName</option>
+                                }
+                            }
+                        </select>
+                        <span asp-validation-for="Province" class="text-danger small"></span>
+                    </div>
+                </div>
+
+                <div class="d-flex gap-3 mt-5">
+                    <button type="submit" class="btn btn-primary-indigo px-4 fw-semibold">
+                        <i class="bi bi-check-lg me-1"></i> Lưu thay đổi
+                    </button>
+                    <a asp-action="Profile" class="btn btn-outline-secondary px-4">Huỷ</a>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script src="https://cdn.jsdelivr.net/npm/choices.js/public/assets/scripts/choices.min.js"></script>
+    <partial name="_ValidationScriptsPartial" />
+    <script>
+        // Choices.js cho dropdown tỉnh/thành
+        new Choices('#provinceDropdown', {
+            searchEnabled: true,
+            itemSelectText: '',
+            noResultsText: 'Không tìm thấy kết quả',
+            shouldSort: false,
+            placeholderValue: '-- Chọn tỉnh/thành --'
+        });
+
+        // Preview ảnh trước khi upload
+        document.getElementById('avatarInput').addEventListener('change', function (e) {
+            const file = e.target.files[0];
+            if (!file) return;
+            if (file.size > 2 * 1024 * 1024) {
+                alert('File quá lớn! Vui lòng chọn ảnh nhỏ hơn 2MB.');
+                e.target.value = '';
+                return;
+            }
+            const reader = new FileReader();
+            reader.onload = function (ev) {
+                document.getElementById('avatarPreview').src = ev.target.result;
+                document.getElementById('avatarPreview2').src = ev.target.result;
+            };
+            reader.readAsDataURL(file);
+        });
+    </script>
+}

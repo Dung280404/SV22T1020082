@@ -1,0 +1,83 @@
+@model SV22T1020082.Shop.Models.LoginViewModel
+@{
+    ViewData["Title"] = "Đăng nhập";
+}
+
+<div class="row justify-content-center align-items-center" style="min-height: 60vh;">
+    <div class="col-lg-8 col-md-10">
+        <div class="card shopee-card border-0 overflow-hidden">
+            <div class="row g-0">
+                <!-- Left Banner -->
+                <div class="col-md-6 d-none d-md-flex align-items-center justify-content-center text-white p-5 text-center"
+                     style="background: linear-gradient(135deg, #4F46E5 0%, #7C3AED 100%); min-height: 380px;">
+                    <div>
+                        <i class="bi bi-bag-heart-fill" style="font-size: 4rem; opacity: 0.9;"></i>
+                        <h3 class="fw-bold mt-4">Chào mừng trở lại</h3>
+                        <p class="mt-2" style="opacity: 0.75; font-size: 0.95rem;">Đăng nhập để tiếp tục mua sắm cùng Dũng Shop.</p>
+                    </div>
+                </div>
+                <!-- Right Form -->
+                <div class="col-md-6 p-4 p-md-5 bg-white">
+                    <h4 class="fw-bold mb-4">Đăng nhập</h4>
+
+                    <form asp-action="Login" method="post">
+                        <input type="hidden" asp-for="ReturnUrl" />
+                        <div asp-validation-summary="ModelOnly" class="alert alert-danger p-2 fs-6"></div>
+
+                        <div class="form-floating mb-3">
+                            <input asp-for="Email" class="form-control" placeholder="Email của bạn" autofocus />
+                            <label asp-for="Email">Email</label>
+                            <span asp-validation-for="Email" class="text-danger small mt-1 d-block"></span>
+                        </div>
+
+                        <div class="position-relative mb-3">
+                            <input asp-for="Password" id="loginPassword" class="form-control form-floating"
+                                   placeholder="Mật khẩu" style="padding-right:48px;" />
+                            <label class="visually-hidden">Mật khẩu</label>
+                            <button type="button" class="btn border-0 position-absolute end-0 top-50 translate-middle-y me-1 p-1"
+                                    onclick="togglePassword('loginPassword', this)"
+                                    style="background:transparent; color:var(--text-secondary);">
+                                <i class="bi bi-eye"></i>
+                            </button>
+                            <span asp-validation-for="Password" class="text-danger small mt-1 d-block"></span>
+                        </div>
+
+                        <div class="d-flex justify-content-between align-items-center mb-4">
+                            <div class="form-check">
+                                <input asp-for="RememberMe" class="form-check-input" />
+                                <label asp-for="RememberMe" class="form-check-label user-select-none">Nhớ tài khoản</label>
+                            </div>
+                            <a href="#" class="text-primary-shopee text-decoration-none">Quên mật khẩu?</a>
+                        </div>
+
+                        <button type="submit" class="btn btn-primary-shopee btn-lg w-100 mb-3 fs-6 py-3 fw-bold text-uppercase">
+                            ĐĂNG NHẬP
+                        </button>
+
+                        <div class="text-center mt-4">
+                            <span class="text-muted">Bạn mới biết đến Dũng Shop?</span>
+                            <a asp-action="Register" class="text-primary-shopee text-decoration-none fw-bold ms-1">Đăng ký</a>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+    <script>
+        function togglePassword(inputId, btn) {
+            const input = document.getElementById(inputId);
+            const icon = btn.querySelector('i');
+            if (input.type === 'password') {
+                input.type = 'text';
+                icon.className = 'bi bi-eye-slash';
+            } else {
+                input.type = 'password';
+                icon.className = 'bi bi-eye';
+            }
+        }
+    </script>
+}

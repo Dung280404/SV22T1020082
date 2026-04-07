@@ -1,0 +1,42 @@
+@model OrderViewInfo
+@{
+    Layout = null;
+    var shipList = ViewBag.ShipperList as SelectList;
+}
+<div class="modal-header text-bg-info">
+    <strong class="modal-title">
+        Chọn người giao hàng — Đơn #@Model.OrderID
+    </strong>
+    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+</div>
+
+<form id="formOrderShipping" method="post" action="@Url.Action("Shipping", "Order", new { id = Model.OrderID })">
+    <div class="modal-body">
+        <div class="row">
+            <div class="col-12">
+                <label class="form-label">Người giao hàng</label>
+                <select class="form-select" name="shipperID" required>
+                    <option value="0">-- Chọn người giao hàng ---</option>
+                    @if (shipList != null)
+                    {
+                        foreach (var opt in shipList)
+                        {
+                            <option value="@opt.Value">@opt.Text</option>
+                        }
+                    }
+                </select>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal-footer">
+        <button type="submit" class="btn btn-primary">
+            <i class="bi bi-bicycle"></i> Giao hàng
+        </button>
+        <button type="button"
+                class="btn btn-secondary"
+                data-bs-dismiss="modal">
+            Đóng
+        </button>
+    </div>
+</form>

@@ -1,0 +1,175 @@
+@model SV22T1020082.Shop.Models.CheckoutViewModel
+@{
+    ViewData["Title"] = "Xác Nhận Đặt Hàng";
+    var cart = ViewBag.Cart as List<SV22T1020082.Shop.CartItem>;
+    decimal total = Convert.ToDecimal(ViewBag.TotalAmount ?? 0);
+}
+
+<!-- Breadcrumb -->
+<nav aria-label="breadcrumb" class="mb-4">
+    <ol class="breadcrumb">
+        <li class="breadcrumb-item"><a asp-controller="Home" asp-action="Index">Trang chủ</a></li>
+        <li class="breadcrumb-item"><a asp-controller="Cart" asp-action="Index">Giỏ hàng</a></li>
+        <li class="breadcrumb-item active">Đặt hàng</li>
+    </ol>
+</nav>
+
+<!-- Step Indicator -->
+<div class="step-indicator mb-4">
+    <div class="step-item completed">
+        <div class="step-circle">1</div>
+        <span>Giỏ hàng</span>
+    </div>
+    <div class="step-line"></div>
+    <div class="step-item active">
+        <div class="step-circle">2</div>
+        <span>Thông tin đặt hàng</span>
+    </div>
+    <div class="step-line"></div>
+    <div class="step-item">
+        <div class="step-circle">3</div>
+        <span>Hoàn tất</span>
+    </div>
+</div>
+
+<div class="row g-4">
+    <!-- Delivery Info Form -->
+    <div class="col-lg-7">
+        <div class="card">
+            <div class="card-header bg-transparent">
+                <h5 class="fw-bold mb-0">
+                    <i class="bi bi-geo-alt-fill text-primary me-2"></i>Thông Tin Giao Hàng
+                </h5>
+            </div>
+            <div class="card-body">
+                <form asp-action="Checkout" method="post" id="checkoutForm">
+                    <div asp-validation-summary="ModelOnly" class="alert alert-danger p-3 rounded-3 mb-4"></div>
+
+                    <!-- Name & Phone -->
+                    <div class="row g-3 mb-3">
+                        <div class="col-sm-6">
+                            <label class="form-label fw-semibold">Họ và tên</label>
+                            <input type="text" class="form-control" value="@Model.CustomerName" readonly
+                                   style="background: var(--light);">
+                        </div>
+                        <div class="col-sm-6">
+                            <label class="form-label fw-semibold">Số điện thoại</label>
+                            <input type="text" class="form-control" value="@(Model.Phone ?? "Chưa cập nhật")" readonly
+                                   style="background: var(--light);">
+                        </div>
+                    </div>
+
+                    <!-- Email -->
+                    <div class="mb-3">
+                        <label class="form-label fw-semibold">Email</label>
+                        <input type="text" class="form-control" value="@Model.Email" readonly
+                               style="background: var(--light);">
+                    </div>
+
+                    <!-- Province -->
+                    <div class="mb-3">
+                        <label asp-for="DeliveryProvince" class="form-label fw-semibold">
+                            Tỉnh/Thành phố <span class="text-danger">*</span>
+                        </label>
+                        <input asp-for="DeliveryProvince" class="form-control"
+                               placeholder="Ví dụ: Thừa Thiên Huế">
+                        <span asp-validation-for="DeliveryProvince" class="text-danger small"></span>
+                    </div>
+
+                    <!-- Address -->
+                    <div class="mb-4">
+                        <label asp-for="DeliveryAddress" class="form-label fw-semibold">
+                            Địa chỉ chi tiết <span class="text-danger">*</span>
+                        </label>
+                        <textarea asp-for="DeliveryAddress" class="form-control" rows="3"
+                                  placeholder="Số nhà, tên đường, phường/xã..."></textarea>
+                        <span asp-validation-for="DeliveryAddress" class="text-danger small"></span>
+                    </div>
+                </form>
+
+                <!-- Payment Method -->
+                <hr class="my-4">
+                <h6 class="fw-semibold mb-3">
+                    <i class="bi bi-wallet2 text-primary me-2"></i>Phương Thức Thanh Toán
+                </h6>
+                <div class="d-flex align-items-center gap-3 p-3 rounded-3 border border-primary bg-light">
+                    <div class="rounded-circle bg-primary text-white d-flex align-items-center justify-content-center"
+                         style="width: 40px; height: 40px;">
+                        <i class="bi bi-cash-stack"></i>
+                    </div>
+                    <div>
+                        <div class="fw-semibold text-primary">Thanh toán khi nhận hàng (COD)</div>
+                        <div class="text-muted small">Thanh toán bằng tiền mặt khi nhận hàng</div>
+                    </div>
+                    <i class="bi bi-check-circle-fill text-primary ms-auto fs-5"></i>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Order Summary -->
+    <div class="col-lg-5">
+        <div class="card position-sticky" style="top: 80px;">
+            <div class="card-header bg-transparent">
+                <h6 class="fw-bold mb-0">
+                    <i class="bi bi-receipt text-primary me-2"></i>Tóm Tắt Đơn Hàng
+                </h6>
+            </div>
+            <div class="card-body">
+                <!-- Items -->
+                @if (cart != null)
+                {
+                    <div class="d-flex flex-column gap-3 mb-4" style="max-height: 240px; overflow-y: auto;">
+                        @foreach (var item in cart)
+                        {
+                            var ph = string.IsNullOrEmpty(item.Photo) ? "nophoto.svg" : item.Photo;
+                            <div class="d-flex align-items-center gap-3">
+                                <div class="position-relative flex-shrink-0">
+                                    <img src="/images/products/@ph" class="rounded-2 border"
+                                         style="width: 50px; height: 50px; object-fit: cover;"
+                                         onerror="this.onerror=null;this.src='/images/products/nophoto.svg'">
+                                    <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-primary"
+                                          style="font-size: 0.65rem;">
+                                        @item.Quantity
+                                    </span>
+                                </div>
+                                <div class="flex-grow-1 text-truncate small" style="max-width: 150px;">
+                                    @item.ProductName
+                                </div>
+                                <div class="fw-semibold">@item.Amount.ToString("N0") ₫</div>
+                            </div>
+                        }
+                    </div>
+                    <hr>
+                }
+
+                <div class="d-flex justify-content-between text-muted small mb-2">
+                    <span>Tạm tính</span>
+                    <span>@total.ToString("N0") ���</span>
+                </div>
+                <div class="d-flex justify-content-between text-muted small mb-3">
+                    <span>Phí vận chuyển</span>
+                    <span class="text-success fw-semibold">Miễn phí</span>
+                </div>
+                <hr>
+                <div class="d-flex justify-content-between fw-bold mb-4">
+                    <span>Tổng thanh toán</span>
+                    <span class="text-primary" style="font-size: 1.25rem;">@total.ToString("N0") ₫</span>
+                </div>
+
+                <button type="submit" form="checkoutForm" class="btn btn-primary w-100 py-2 mb-3">
+                    <i class="bi bi-lock-fill me-2"></i>Đặt Hàng Ngay
+                </button>
+
+                <div class="d-flex align-items-center justify-content-center gap-2 text-muted small">
+                    <i class="bi bi-shield-check text-success"></i>
+                    <span>Thông tin được bảo mật SSL 256-bit</span>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

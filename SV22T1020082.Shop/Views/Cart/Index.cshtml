@@ -1,0 +1,212 @@
+@model List<SV22T1020082.Shop.CartItem>
+@{
+    ViewData["Title"] = "Giỏ Hàng";
+    decimal totalAmount   = Convert.ToDecimal(ViewBag.TotalAmount ?? 0);
+    int     totalQuantity = Convert.ToInt32(ViewBag.TotalQuantity ?? 0);
+}
+
+<!-- Breadcrumb -->
+<nav aria-label="breadcrumb" class="mb-4">
+    <ol class="breadcrumb">
+        <li class="breadcrumb-item"><a asp-controller="Home" asp-action="Index">Trang chủ</a></li>
+        <li class="breadcrumb-item active">Giỏ Hàng (@totalQuantity sản phẩm)</li>
+    </ol>
+</nav>
+
+@if (Model == null || Model.Count == 0)
+{
+    <!-- Empty Cart -->
+    <div class="card text-center py-5">
+        <div class="card-body">
+            <i class="bi bi-cart-x fs-1 text-muted opacity-25"></i>
+            <h5 class="mt-4 fw-semibold">Giỏ hàng của bạn còn trống</h5>
+            <p class="text-muted mb-4">Hãy thêm sản phẩm yêu thích vào giỏ để tiến hành mua hàng.</p>
+            <a asp-controller="Product" asp-action="Index" class="btn btn-primary">
+                <i class="bi bi-search me-2"></i>Khám phá sản phẩm
+            </a>
+        </div>
+    </div>
+}
+else
+{
+    <div class="row g-4">
+        <!-- Cart Items -->
+        <div class="col-lg-8">
+            <div class="card mb-3 d-none d-md-block">
+                <div class="card-body py-3">
+                    <div class="row text-muted small fw-bold text-uppercase">
+                        <div class="col-6">Sản Phẩm</div>
+                        <div class="col-2 text-center">Đơn Giá</div>
+                        <div class="col-2 text-center">Số Lượng</div>
+                        <div class="col-2 text-center">Thành Tiền</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card" id="cartItemsContainer">
+                @foreach (var item in Model!)
+                {
+                    var photoPath = string.IsNullOrEmpty(item.Photo) ? "nophoto.svg" : item.Photo;
+                    <div class="cart-item-row p-3 border-bottom" data-id="@item.ProductId">
+                        <div class="row align-items-center g-3">
+                            <!-- Product -->
+                            <div class="col-md-6 d-flex align-items-center gap-3">
+                                <a asp-controller="Product" asp-action="Details" asp-route-id="@item.ProductId"
+                                   class="flex-shrink-0">
+                                    <img src="/images/products/@photoPath"
+                                         class="rounded-2 border" style="width: 72px; height: 72px; object-fit: cover;"
+                                         alt="@item.ProductName"
+                                         onerror="this.onerror=null;this.src='/images/products/nophoto.svg'">
+                                </a>
+                                <div>
+                                    <a asp-controller="Product" asp-action="Details" asp-route-id="@item.ProductId"
+                                       class="text-decoration-none text-dark fw-semibold d-block mb-1">
+                                        @item.ProductName
+                                    </a>
+                                    <div class="text-muted small">@item.Unit</div>
+                                    <button class="btn-remove-item btn btn-sm text-danger d-md-none mt-1 p-0 border-0 bg-transparent">
+                                        <i class="bi bi-trash me-1"></i>Xóa
+                                    </button>
+                                </div>
+                            </div>
+
+                            <!-- Unit Price -->
+                            <div class="col-4 col-md-2 text-center">
+                                <div class="d-md-none text-muted small mb-1">Đơn giá</div>
+                                <span class="fw-semibold">@item.Price.ToString("N0") ₫</span>
+                            </div>
+
+                            <!-- Quantity -->
+                            <div class="col-4 col-md-2 text-center">
+                                <div class="d-md-none text-muted small mb-1">Số lượng</div>
+                                <div class="input-group input-group-sm mx-auto" style="width: 110px;">
+                                    <button class="btn btn-outline-secondary btn-qty-minus" type="button"
+                                            @(item.Quantity <= 1 ? "disabled" : "")>−</button>
+                                    <input type="text" class="cart-qty form-control text-center" value="@item.Quantity" readonly>
+                                    <button class="btn btn-outline-secondary btn-qty-plus" type="button">+</button>
+                                </div>
+                            </div>
+
+                            <!-- Item Total -->
+                            <div class="col-3 col-md-2 text-center">
+                                <div class="d-md-none text-muted small mb-1">Thành tiền</div>
+                                <span class="fw-bold text-primary item-amount">@item.Amount.ToString("N0") ₫</span>
+                            </div>
+
+                            <!-- Desktop Remove -->
+                            <div class="col-1 d-none d-md-flex justify-content-end">
+                                <button class="btn-remove-item btn btn-sm text-muted p-1 border-0 bg-transparent" title="Xóa">
+                                    <i class="bi bi-trash"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                }
+            </div>
+
+            <!-- Actions -->
+            <div class="d-flex justify-content-between align-items-center mt-3">
+                <a asp-controller="Product" asp-action="Index" class="btn btn-outline-primary btn-sm">
+                    <i class="bi bi-arrow-left me-1"></i>Tiếp tục mua sắm
+                </a>
+                <form asp-action="ClearCart" method="post" id="frmClearCart">
+                    <button type="button" class="btn btn-outline-danger btn-sm"
+                            onclick="if(confirm('Xóa toàn bộ giỏ hàng?')) document.getElementById('frmClearCart').submit();">
+                        <i class="bi bi-trash me-1"></i>Xóa tất cả
+                    </button>
+                </form>
+            </div>
+        </div>
+
+        <!-- Order Summary -->
+        <div class="col-lg-4">
+            <div class="card position-sticky" style="top: 80px;">
+                <div class="card-header bg-transparent">
+                    <h6 class="fw-bold mb-0">
+                        <i class="bi bi-receipt text-primary me-2"></i>Tóm Tắt Đơn Hàng
+                    </h6>
+                </div>
+                <div class="card-body">
+                    <div class="d-flex justify-content-between text-muted small mb-2">
+                        <span>Tạm tính (<span id="totalItemsCount">@totalQuantity</span> sản phẩm)</span>
+                        <span id="subtotalAmount">@totalAmount.ToString("N0") ₫</span>
+                    </div>
+                    <div class="d-flex justify-content-between text-muted small mb-3">
+                        <span>Phí vận chuyển</span>
+                        <span class="text-success fw-semibold">Miễn phí</span>
+                    </div>
+                    <hr>
+                    <div class="d-flex justify-content-between fw-bold mb-4">
+                        <span>Tổng thanh toán</span>
+                        <span class="text-primary" id="totalAmount" style="font-size: 1.25rem;">
+                            @totalAmount.ToString("N0") ₫
+                        </span>
+                    </div>
+
+                    <a asp-controller="Order" asp-action="Checkout" class="btn btn-primary w-100 py-2 mb-3">
+                        <i class="bi bi-credit-card me-2"></i>Đặt Hàng Ngay
+                    </a>
+
+                    <div class="d-flex align-items-center justify-content-center gap-2 text-muted small">
+                        <i class="bi bi-shield-check text-success"></i>
+                        <span>Thanh toán an toàn & bảo mật</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+}
+
+@section Scripts {
+<script>
+$(document).ready(function () {
+    // Update quantity
+    $(document).on('click', '.btn-qty-minus, .btn-qty-plus', function () {
+        var btn = $(this);
+        var row = btn.closest('.cart-item-row');
+        var pid = row.data('id');
+        var input = row.find('.cart-qty');
+        var curQty = parseInt(input.val());
+        var newQty = btn.hasClass('btn-qty-plus') ? curQty + 1 : curQty - 1;
+
+        if (newQty < 1) return;
+
+        $.post('@Url.Action("UpdateCart","Cart")', { productId: pid, quantity: newQty }, function (res) {
+            if (res.success) {
+                input.val(res.newQuantity);
+                row.find('.item-amount').text(formatMoney(res.itemTotal));
+                updateSummary(res.cartTotal, res.totalQuantity);
+                row.find('.btn-qty-minus').prop('disabled', res.newQuantity <= 1);
+            }
+        });
+    });
+
+    // Remove item
+    $(document).on('click', '.btn-remove-item', function () {
+        if (!confirm('Bỏ sản phẩm này khỏi giỏ hàng?')) return;
+        var row = $(this).closest('.cart-item-row');
+        var pid = row.data('id');
+
+        $.post('@Url.Action("RemoveFromCart","Cart")', { productId: pid }, function (res) {
+            if (res.success) {
+                row.fadeOut(250, function () {
+                    $(this).remove();
+                    updateSummary(res.cartTotal, res.totalQuantity);
+                    if ($('.cart-item-row').length === 0) location.reload();
+                });
+            }
+        });
+    });
+
+    function formatMoney(val) {
+        return new Intl.NumberFormat('vi-VN').format(val) + ' ₫';
+    }
+
+    function updateSummary(cartTotal, totalQty) {
+        $('#totalAmount').text(formatMoney(cartTotal));
+        $('#subtotalAmount').text(formatMoney(cartTotal));
+        $('#totalItemsCount').text(totalQty);
+    }
+});
+</script>
+}

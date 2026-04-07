@@ -1,0 +1,36 @@
+@model SV22T1020082.Models.Sales.OrderViewInfo
+@{
+    ViewData["Title"] = "Đặt Hàng Thành Công";
+}
+
+<div class="row justify-content-center pt-5 mb-5" style="min-height: 60vh;">
+    <div class="col-lg-6 col-md-8">
+        <div class="card shopee-card border-0 text-center py-5 shadow-sm">
+            <div class="card-body">
+                <div class="mb-4">
+                    <i class="bi bi-check-circle-fill text-success" style="font-size: 6rem;"></i>
+                </div>
+                <h3 class="fw-bold text-success mb-3">Đặt Hàng Thành Công!</h3>
+                <p class="text-muted mb-4 fs-5">
+                    Cảm ơn bạn đã mua sắm tại <strong>Dũng Shop</strong>.<br>
+                    Mã đơn hàng của bạn là: <span class="fw-bold text-primary-shopee">#@Model.OrderID</span>
+                </p>
+                
+                <div class="bg-light p-3 rounded mb-4 text-start d-inline-block mx-auto text-muted small" style="min-width: 300px;">
+                    <div><strong>Người nhận:</strong> @Model.CustomerName</div>
+                    <div><strong>Giao đến:</strong> @Model.DeliveryAddress, @Model.DeliveryProvince</div>
+                    <div><strong>Thời gian:</strong> @Model.OrderTime.ToString("dd/MM/yyyy HH:mm")</div>
+                </div>
+
+                <div class="d-flex flex-column flex-sm-row justify-content-center gap-3 mt-3">
+                    <a asp-controller="Order" asp-action="MyOrders" class="btn btn-outline-shopee px-4 py-2 fw-bold">
+                        Xem Đơn Hàng
+                    </a>
+                    <a asp-controller="Home" asp-action="Index" class="btn btn-primary-shopee px-4 py-2 fw-bold">
+                        Tiếp Tục Mua Sắm
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
